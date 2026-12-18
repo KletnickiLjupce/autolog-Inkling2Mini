@@ -1,0 +1,104 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Light theme — off-white neutral, amber accent */
+  --surface: 255 255 255;
+  --surface-raised: 255 255 255;
+  --surface-muted: 245 245 244;
+  --border: 228 228 226;
+  --ink: 24 26 31;
+  --ink-muted: 87 92 102;
+  --ink-faint: 148 153 162;
+  --accent: 217 119 6;
+  --accent-foreground: 255 255 255;
+  --accent-muted: 254 243 199;
+  --ok: 22 163 74;
+  --warn: 217 119 6;
+  --danger: 220 38 38;
+}
+
+.dark {
+  /* Dark theme — deep charcoal, amber accent */
+  --surface: 15 17 20;
+  --surface-raised: 24 27 32;
+  --surface-muted: 32 36 43;
+  --border: 45 50 58;
+  --ink: 237 238 241;
+  --ink-muted: 168 173 182;
+  --ink-faint: 110 116 126;
+  --accent: 245 183 60;
+  --accent-foreground: 20 17 4;
+  --accent-muted: 60 48 20;
+  --ok: 52 211 153;
+  --warn: 251 191 36;
+  --danger: 248 113 113;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: rgb(var(--surface));
+  color: rgb(var(--ink));
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Smooth theme transitions */
+body, .card, .surface-transition {
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--border));
+  border-radius: 999px;
+  border: 2px solid rgb(var(--surface));
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--ink-faint));
+}
+
+/* Hide number input spinners */
+input[type='number']::-webkit-outer-spin-button,
+input[type='number']::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type='number'] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+/* Focus visible ring */
+:focus-visible {
+  outline: 2px solid rgb(var(--accent));
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Bottom nav safe-area padding */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
